@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://chtdo520ps87q"]
+
+[ext_resource type="Script" uid="uid://cnndv3b5c4ynt" path="res://mob.gd" id="1_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://crncjh4hm1yvo" path="res://dodge_the_creeps_2d_assets/art/enemyFlyingAlt_1.png" id="2_gfurk"]
+[ext_resource type="Texture2D" uid="uid://cxcsnfai53fyl" path="res://dodge_the_creeps_2d_assets/art/enemyFlyingAlt_2.png" id="3_ieysi"]
+[ext_resource type="Texture2D" uid="uid://cu3fsje2tvum1" path="res://dodge_the_creeps_2d_assets/art/enemyWalking_1.png" id="4_cixyi"]
+[ext_resource type="Texture2D" uid="uid://vjph1jyd8xky" path="res://dodge_the_creeps_2d_assets/art/enemyWalking_2.png" id="5_7ulmv"]
+[ext_resource type="Texture2D" uid="uid://b7okcn4yv76wc" path="res://dodge_the_creeps_2d_assets/art/enemySwimming_1.png" id="6_pcqmr"]
+[ext_resource type="Texture2D" uid="uid://cib11r8k25efs" path="res://dodge_the_creeps_2d_assets/art/enemySwimming_2.png" id="7_jbnni"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yscv0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gfurk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ieysi")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cixyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7ulmv")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_pcqmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jbnni")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1qmh0"]
+radius = 46.666668
+height = 133.33334
+
+[node name="Mob" type="RigidBody2D" unique_id=1753336344 groups=["mobs"]]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_1qmh0")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1260183516]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_yscv0")
+animation = &"swim"
+frame_progress = 0.12131645
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131799302]
+rotation = 1.5707964
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_1qmh0")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=692249431]
